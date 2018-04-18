@@ -1,4 +1,4 @@
-(See general info in [[cookbook intro|hdom-recipes]]
+(See general info in [[cookbook intro|hdom-recipes]])
 
 This higher-order textfield component sources its value from a
 preconfigured app state view and triggers an event to store value
