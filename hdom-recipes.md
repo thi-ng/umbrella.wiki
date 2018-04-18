@@ -68,4 +68,4 @@ const ui: UIAttribs = {
 
 ## Recipes
 
-### [Cancelable text input field](Cancelable-text-input.md)
+### [[Cancelable text input|Cancelable-text-input]]
