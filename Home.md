@@ -4,4 +4,4 @@ This wiki has just been started and there's not much to see yet...
 
 ## Package specific cookbooks
 
-- [@thi.ng/hdom](cookbooks/hdom.md)
+- [@thi.ng/hdom](cookbooks/hdom/hdom-cookbook.md)
