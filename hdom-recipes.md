@@ -1,8 +1,10 @@
 # @thi.ng/hdom recipes
 
+### [[Cancelable text input|Cancelable-text-input]]
+
 ## About
 
-This page describes some re-usable
+These recipes describe some re-usable
 [@thi.ng/hdom](https://github.com/thi-ng/umbrella/tree/master/packages/hdom)
 components and patterns of working with such components in general. Some
 of these might be refactored and integrated into the
@@ -65,7 +67,3 @@ const ui: UIAttribs = {
     ...
 };
 ```
-
-## Recipes
-
-### [[Cancelable text input|Cancelable-text-input]]
