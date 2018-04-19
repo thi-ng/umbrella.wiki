@@ -90,59 +90,87 @@ const app = ["div",
 ];
 ```
 
-This is only half the solution. The remaining question now is how to update the counter values. Again, there're several options:
+This is only half the solution. The remaining question now is how to
+update the counter values. Again, there're several options:
+
+### Using cursors
 
 ```ts
 const state = ... // as above
 
-// using cursors to specific values in the app state
+// define cursors to specific values in the app state
 const c1 = new atom.Cursor(state, "c1");
 const c2 = new atom.Cursor(state, "c2");
 
 // now takes a cursor as argument
+// Like Atoms, Cursors implement the @thi.ng/api/IDeref interface
+// and are automatically deref'd by hdom during tree processing
+// that means we can just provide the cursor itself as part of the
+// component body
 const statelessCounter = (_, cursor) =>
     ["button",
         { onclick: (e) => cursor.update((x) => x + 1) },
-        `clicks: ${cursor.deref()}`];
+        `clicks: `, cursor];
 
 const app = ["div",
     [statelessCounter, c1],
-    [statelessCounter, c2],
+    [statelessCounter, c2]
 ];
 ```
 
-Or for larger apps in a more scalable way, using
+### Using views & event handlers
+
+Derived views are essentially read-only versions of Cursors and often
+are a better solution for larger apps, in combination with
 [@thi.ng/interceptors](https://github.com/thi-ng/umbrella/tree/master/packages/interceptors)
 event handling:
 
 ```ts
 import { EventBus, FX_STATE } from "@thi.ng/interceptors";
-import { getIn, updateIn } from "@thi.ng/paths";
+import { updateIn } from "@thi.ng/paths";
 
 const state = ... // as before
+
+// pre-define event ID
+const EV_INC_COUNTER = "inc-counter";
 
 // create event processor with given event handlers
 const bus = new EventBus(state, {
     // event handler to update state value at given path
     // handler args: state, event-tuple, bus, interceptor-context
-    "inc-counter": (state, [_, path]) => ({
+    [EV_INC_COUNTER]: (state, [_, path]) => ({
         [FX_STATE]: updateIn(state, path, (x) => x + 1)
     })
 });
 
-// update counter component now taking context & path args
-const statelessCounter = (ctx, path) =>
+// now take context and derived view as arguments
+// like cursors, views also support auto-deref
+const statelessCounter = (ctx, view) =>
     ["button",
-        { onclick: (e) => ctx.bus.dispatch(["inc-counter", path]) },
-        `clicks: ${getIn(ctx.state, path)}`];
+        { onclick: () => ctx.bus.dispatch([EV_INC_COUNTER, view.path]) },
+        "clicks: ", view];
 
-const app = ["div",
-    [statelessCounter, "c1"],
-    [statelessCounter, "c2"],
-];
+// app is now a function to obtain injected context
+// (see below)
+const app = (ctx) =>
+    ["div",
+        [statelessCounter, ctx.views.c1],
+        [statelessCounter, ctx.views.c2]
+    ];
 
-// start hdom app with context object
-// the root component function has been augmented
-// to also execute any outstanding events
-start(document.body, (ctx) => (ctx.bus.processQueue(), app), { bus, state });
+start(
+    document.body,
+    // root component function now also triggers
+    // processing of event bus
+    (ctx) => (ctx.bus.processQueue(), app)
+    // our arbitrary component context object
+    // passed to all embedded component functions
+    {
+        bus,
+        views: {
+            c1: state.addView("c1"),
+            c2: state.addView("c2"),
+        }
+    }
+);
 ```
