@@ -1,6 +1,7 @@
 # @thi.ng/hdom recipes
 
-### [[Cancelable text input|Cancelable-text-input]]
+### [[Higher-order-components]]
+### [[Cancelable-text-input]]
 
 ## About
 
