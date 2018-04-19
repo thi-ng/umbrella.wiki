@@ -36,7 +36,8 @@ Many real world components require some form of internal setup
 procedure, either to prepare child components, event listeners,
 pre-compute attributes and / or initialize local / private state etc.
 Another hallmark of such components is that they often return a
-component function (a closure) themselves. (The need for returning a function arises from the dynamic state the component refers to.)
+component function (a closure) themselves. (The need for returning a
+function arises from the dynamic state the component refers to.)
 
 Here's one such example:
 
@@ -121,7 +122,7 @@ import { getIn, updateIn } from "@thi.ng/paths";
 const state = ... // as before
 
 // create event processor with given event handlers
-const bus = new icep.EventBus(state, {
+const bus = new EventBus(state, {
     // event handler to update state value at given path
     // handler args: state, event-tuple, bus, interceptor-context
     "inc-counter": (state, [_, path]) => ({
@@ -143,5 +144,5 @@ const app = ["div",
 // start hdom app with context object
 // the root component function has been augmented
 // to also execute any outstanding events
-start(document.body, () => (bus.processQueue(), app), { bus, state });
+start(document.body, (ctx) => (ctx.bus.processQueue(), app), { bus, state });
 ```

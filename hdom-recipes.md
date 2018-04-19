@@ -20,7 +20,7 @@ learn more about the structure and role of the types used here.
 
 In short, `AppContext` is an object automatically passed to all
 component functions embedded in an hdom tree. The project generator
-defines a minimal version as shown below, but it's free extensible by
+defines a minimal version as shown below, but it's freely extensible by
 the user:
 
 ```ts
