@@ -2,6 +2,12 @@
 
 ## Multi-colored polyline
 
+The `coloredPolyline` function below uses transducers to transform an
+array of 2D points into an iterator of pairwise line segments. Each line
+is colored using the user provided `tint` function. This function takes
+an argument (a number between 0.0 ... 1.0) and must return a CSS color
+string.
+
 ```ts
 import * as svg from "@thi.ng/hiccup-svg";
 import * as tx from "@thi.ng/transducers";
@@ -20,6 +26,8 @@ function coloredPolyline(points: number[][], tint: (t: number)=> string) {
 ### Usage example
 
 ```ts
+import * as fs from "fs";
+
 function spiral(r1: number, r2: number, twist: number) {
     return (t: number) => {
         const r = r1 + (r2 - r1) * t;
@@ -44,3 +52,7 @@ fs.writeFileSync("colored-spiral.svg",
     )
 );
 ```
+
+### Example output
+
+![colored spiral](./assets/colored-spiral.svg)
