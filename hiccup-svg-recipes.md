@@ -17,7 +17,7 @@ function coloredPolyline(points: number[][], tint: (t: number)=> string) {
     return tx.iterator(
         tx.comp(
             tx.partition(2, 1),
-            tx.mapIndexed((i, [a, b]: number[][]) => line(a, b, { stroke: tint(i*n) }))
+            tx.mapIndexed((i, [a, b]: number[][]) => svg.line(a, b, { stroke: tint(i*n) }))
         ),
         points
     );
