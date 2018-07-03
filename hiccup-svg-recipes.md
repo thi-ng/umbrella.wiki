@@ -41,7 +41,7 @@ function spiral(r1: number, r2: number, twist: number) {
 
 fs.writeFileSync("colored-spiral.svg",
     serialize(
-        svg({ width: 200, height: 200 },
+        svg.svg({ width: 200, height: 200 },
             ...coloredPolyline(
                 [...tx.iterator(
                     tx.map(spiral(20, 90, Math.PI * 10)),
