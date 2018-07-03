@@ -10,7 +10,7 @@ thereby cancels any edits made. Pressing `Enter` triggers
 ```ts
 export function cancelableInput(ctx: AppContext, view: IView<string | number>, eventID: string) {
     let prev: string;
-    attribs = {
+    const attribs = {
         ...ctx.ui.input,
         type: "text",
         onfocus: (e) => (prev = view.deref()),
