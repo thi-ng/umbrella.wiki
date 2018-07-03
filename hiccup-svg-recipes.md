@@ -3,23 +3,24 @@
 ## Multi-colored polyline
 
 The `coloredPolyline` function below uses transducers to transform an
-array of 2D points into an iterator of pairwise line segments. Each line
-is colored using the user provided `tint` function. This function takes
-an argument (a number between 0.0 ... 1.0) and must return a CSS color
-string.
+iterable of 2D points into an iterator of pairwise hiccup line segments.
+Each line is colored using the user provided `tint` function. This
+function takes an argument (a number between 0.0 ... 1.0) and must
+return a CSS color string.
 
 ```ts
 import * as svg from "@thi.ng/hiccup-svg";
 import * as tx from "@thi.ng/transducers";
 
-function coloredPolyline(points: number[][], tint: (t: number)=> string) {
-    const n = 1 / (points.length - 1);
+function coloredPolyline(points: Iterable<number[]>, tint: (t: number)=> string) {
+    const _points = tx.ensureArray(points);
+    const n = 1 / (_points.length - 1);
     return tx.iterator(
         tx.comp(
             tx.partition(2, 1),
             tx.mapIndexed((i, [a, b]: number[][]) => svg.line(a, b, { stroke: tint(i*n) }))
         ),
-        points
+        _points
     );
 }
 ```
@@ -43,9 +44,10 @@ fs.writeFileSync("colored-spiral.svg",
     serialize(
         svg.svg({ width: 200, height: 200 },
             ...coloredPolyline(
-                [...tx.iterator(
+                tx.iterator(
                     tx.map(spiral(20, 90, Math.PI * 10)),
-                    tx.normRange(500))],
+                    tx.normRange(500)
+                ),
                 (t) => `rgba(${~~(t * 255)}, 0, ${~~(255 - t * 255)}, 1)`
             )
         )
