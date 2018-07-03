@@ -55,4 +55,4 @@ fs.writeFileSync("colored-spiral.svg",
 
 ### Example output
 
-![colored spiral](./assets/colored-spiral.svg)
+![colored spiral](http://media.thi.ng/umbrella/colored-spiral.svg)
