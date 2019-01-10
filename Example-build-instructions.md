@@ -44,7 +44,7 @@ Due to [an issue with Parcel's tree shaking implementation](https://github.com/p
 - hdom-class
 - xml-converter
 
-A possible current workaround is to use WebPack like so:
+A possible current workaround is to use WebPack instead of Parcel, like so (webpack packages have been temporarily added as devDependencies to the mono repo itself, so are available for all examples if the initial instructions above have been followed):
 
 ```bash
 # from the umbrella root dir
