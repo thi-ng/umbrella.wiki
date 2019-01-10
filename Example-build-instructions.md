@@ -32,3 +32,29 @@ scripts/build-examples hdom-basics [...others]
 ```
 
 The only difference is that several post-processing steps are performed (e.g. gzipping outputs etc.)
+
+## Troubleshooting
+
+Due to [an issue with Parcel's tree shaking implementation]() the following examples produce corrupted outputs in their minified versions:
+
+- geom-knn
+- geom-tessel
+- gesture-analysis
+- hdom-canvas-shapes
+- hdom-class
+- xml-converter
+
+A possible current workaround is to use WebPack like so:
+
+```bash
+# from the umbrella root dir
+(cd examples/<example>/ && \
+  ../../node_modules/.bin/webpack-cli \
+  --entry ./src/index.ts \
+  --resolve-extensions .js,.ts \
+  --module-bind ts=ts-loader \
+  --output out/index.min.js \
+  --mode production)
+```
+
+Note: This will only build the JS file in the `/out` folder, but **not** create/transform the wrapper HTML file...
