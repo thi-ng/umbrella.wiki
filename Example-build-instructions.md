@@ -35,7 +35,7 @@ The only difference is that several post-processing steps are performed (e.g. gz
 
 ## Troubleshooting
 
-Due to [an issue with Parcel's tree shaking implementation]() the following examples produce corrupted outputs in their minified versions:
+Due to [an issue with Parcel's tree shaking implementation](https://github.com/parcel-bundler/parcel/issues/2513) the following examples produce corrupted outputs in their minified versions:
 
 - geom-knn
 - geom-tessel
