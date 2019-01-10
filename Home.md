@@ -2,6 +2,10 @@
 
 This wiki has just been started and there's not much to see yet...
 
+## Build related
+
+- [[Example build instructions]]
+
 ## Package specific cookbooks
 
 - [[@thi.ng/hdom recipes|hdom-recipes]]
