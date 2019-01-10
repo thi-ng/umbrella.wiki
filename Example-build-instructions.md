@@ -16,3 +16,19 @@ yarn start
 # or build production version
 yarn build
 ```
+
+## Dev version
+
+`yarn start` launches [ParcelJS](https://github.com/parcel-bundler/parcel) in development mode and automatically opens the example in your browser. Most examples also have a simple [Hot module replacement](https://parceljs.org/hmr.html) handler defined.
+
+## Production version
+
+`yarn build` executes Parcel in production mode, producing minified outputs in the example's `/out` directory.
+
+Alternatively, you can run the `build-examples` script from the root dir of the repo:
+
+```bash
+scripts/build-examples hdom-basics [...others]
+```
+
+The only difference is that several post-processing steps are performed (e.g. gzipping outputs etc.)
