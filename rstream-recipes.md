@@ -53,10 +53,12 @@ a.next();
 
 ## Interpolating stream values
 
-The [tween](https://github.com/thi-ng/umbrella/blob/master/packages/rstream/src/tween.ts) operator takes an existing stream `src` and attaches a new subscription which interpolates between incoming values from `src` using the given `mix` function. The returned subscription produces
-values at a fixed frequency, defined by `delay` (in ms, default 16ms). In general, that frequency should be higher than that of `src`.
+The [tween](https://github.com/thi-ng/umbrella/blob/master/packages/rstream/src/tween.ts) operator takes an existing stream `src` and attaches a new subscription which interpolates between incoming values from `src` using the given `mix` function. The returned construct produces values at a rate controlled by the `clock` stream or frequency. If omitted, `clock` defaults to `fromRAF()` (~60Hz). If given as number, creates a `fromInterval(clock)` or else uses the given `clock` stream directly. In general, the frequency of the
+`clock` should always be higher than that of `src`.
 
 If `stop` is given as well, no values will be passed downstream if that function returns true. This can be used to limit traffic once the tween target value has been reached.
+
+The returned subscription closes automatically when either `src` or `clock` is exhausted.
 
 ```ts
 import { stream, tween, trace } from "@thi.ng/rstream";
