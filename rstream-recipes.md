@@ -5,7 +5,7 @@
 [Metastreams](https://github.com/thi-ng/umbrella/tree/master/packages/rstream#meta-streams) are a powerful tool to build various higher-order stream operators/constructs. Here's an example to create a resettable countdown sequence...
 
 ```ts
-import { fromInterval, trace } from "@thi.ng/rstream";
+import { fromIterable, metaStream, trace } from "@thi.ng/rstream";
 import { reducer, scan } from "@thi.ng/transducers";
 
 const countdown = (from: number, delay = 1000) =>
