@@ -6,13 +6,13 @@
 
 ```ts
 import { fromIterable, metaStream, trace } from "@thi.ng/rstream";
-import { reducer, scan } from "@thi.ng/transducers";
+import { reducer } from "@thi.ng/transducers";
 
 const countdown = (from: number, delay = 1000) =>
     metaStream(() => fromIterable(range(from, -1), delay));
 
 // countdown from 10 @ 1 Hz
-const a = countdown(10, 1);
+const a = countdown(10, 1000);
 a.subscribe(trace());
 
 // kick off
