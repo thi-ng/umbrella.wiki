@@ -21,6 +21,13 @@ yarn build
 
 `yarn start` launches [ParcelJS](https://github.com/parcel-bundler/parcel) in development mode and automatically opens the example in your browser. Most examples also have a simple [Hot module replacement](https://parceljs.org/hmr.html) handler defined.
 
+I often just run the dev server like this:
+
+```bash
+# from the repo root
+(cd examples/porter-duff && yarn start)
+```
+
 ## Production version
 
 `yarn build` executes Parcel in production mode, producing minified outputs in the example's `/out` directory.
@@ -32,6 +39,15 @@ scripts/build-examples hdom-basics [...others]
 ```
 
 The only difference is that several post-processing steps are performed (e.g. gzipping outputs etc.)
+
+Alternatively, some (not all) examples incl. build config for `webpack`, which generally seems more reliable / less error prone (see section below). The can be built like:
+
+```bash
+# from the repo root
+(cd examples/porter-duff && yarn build:webpack)
+```
+
+Note, that these webpack configs are very bare bones and do not create an output version of the `index.html`...
 
 ## Troubleshooting
 
