@@ -51,7 +51,7 @@ Note, that these webpack configs are very bare bones and do not create an output
 
 ## Troubleshooting
 
-Due to [an issue with Parcel's tree shaking implementation](https://github.com/parcel-bundler/parcel/issues/2513) the following examples produce corrupted outputs in their minified versions:
+Due to [an issue with Parcel's tree shaking implementation](https://github.com/parcel-bundler/parcel/issues/2513) the following examples (possibly more) produce corrupted outputs in their minified versions built with Parcel:
 
 - geom-knn
 - geom-tessel
@@ -60,7 +60,7 @@ Due to [an issue with Parcel's tree shaking implementation](https://github.com/p
 - hdom-class
 - xml-converter
 
-A possible current workaround is to use WebPack instead of Parcel, like so (webpack packages have been temporarily added as devDependencies to the mono repo itself, so are available for all examples if the initial instructions above have been followed):
+A possible current workaround is to use WebPack instead of Parcel. Most of the problematic examples have been updated to add a `yarn build:webpack` command, but you could also try to build manually like so (webpack packages have been temporarily added as devDependencies to the mono repo itself, so are available for all examples if the initial instructions above have been followed):
 
 ```bash
 # from the umbrella root dir
