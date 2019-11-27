@@ -5,6 +5,7 @@ This wiki has just been started and there's not much to see yet...
 ## Build related
 
 - [[Example build instructions]]
+- [[README generation and repo specific package metadata]]
 
 ## Package specific cookbooks
 
