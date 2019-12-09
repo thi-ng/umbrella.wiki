@@ -32,6 +32,14 @@ An array of `{ title: string, url: string }` objects to related blog posts
 
 Name of the (feature) branch to use in links. Mainly intended for upcoming/WIP packages.
 
+#### `parent`
+
+Fully qualified name of parent package (only used in support packages).
+
+#### `related`
+
+Array of short package names related (but not a dependency) to this package.
+
 #### `status`
 
 A string indicating general development status, one of:
