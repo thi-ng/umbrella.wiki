@@ -13,6 +13,7 @@ setLogger(new ConsoleLogger("webgl", LogLevel.DEBUG));
 
 Since the mechanism is interface based, other implementations can be used. For more advanced logging setups, I'd recommend using the logger provided by the [@thi.ng/rstream-log]() package, which supports:
 
+- nested loggers
 - structured log messages
 - transducer based transformations of log messages
 - multiple output targets (incl. support for [workers](https://github.com/thi-ng/umbrella/blob/develop/packages/rstream/src/subs/post-worker.ts) and [file output](https://github.com/thi-ng/umbrella/tree/develop/packages/rstream-log-file))
