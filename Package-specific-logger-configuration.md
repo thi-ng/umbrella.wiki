@@ -29,13 +29,14 @@ setLogger(logger);
 
 ### Supported packages
 
+The following packages all support the above-mentioned pattern, each using their own, package specific `setLogger()` implementation...
+
 - defmulti
 - ecs
 - interceptors
 - pointfree-lang
 - rstream
 - rstream-csp
-- rstream-log
 - rstream-query
 - vector-pools
 - webgl
