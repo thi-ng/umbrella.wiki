@@ -33,8 +33,8 @@ main: ( <comment> | <prim> | <sym> | <def> | <quote> | <WS1> )+ ;
 
 ```text
 sym: [A-Za-z0-9:\-_.]+ => join ;
-aval: .(?+'"'!) => join ;
-vattrib: <WS1> <sym> "=\""! <aval> ;
+aval: "=\""! .(?+'"'!) => join ;
+vattrib: <WS1> <sym> <aval> ;
 battrib: <WS1> <sym>(?-<WS1>) => hoist ;
 attrib: (<vattrib> | <battrib>) ;
 elstart: '<'! <sym> <attrib>* '>'! ;
@@ -45,4 +45,4 @@ elem: <elstart> (<body> | <elem> | <voidtag>)* <elend> ;
 main: (<elem> | <voidtag> | <WS1>)* ;
 ```
 
-[Playground](https://demo.thi.ng/umbrella/parse-playground/#ldoBmXN5bTogW0EtWmEtejAtOTpcLV8uXSsgPT4gam9pbiA7CmF2YWw6IC4oPysnIichKSA9PiBqb2luIDsKdmF0dHJpYjogPFdTMT4gPHN5bT4gIj1cIiIhIDxhdmFsPiA7CmJhdHRyaWI6IDxXUzE-IDxzeW0-KD8tPFdTMT4pID0-IGhvaXN0IDsKYXR0cmliOiAoPHZhdHRyaWI-IHwgPGJhdHRyaWI-KSA7CmVsc3RhcnQ6ICc8JyEgPHN5bT4gPGF0dHJpYj4qICc-JyEgOwplbGVuZDogIjwvIiEgPHN5bT4gJz4nISA9PiBkaXNjYXJkIDsKdm9pZHRhZzogJzwnISA8c3ltPiA8YXR0cmliPiogPFdTMD4gIi8-IiEgOwpib2R5OiAuKD8tJzwnISkgPT4gam9pbiA7CmVsZW06IDxlbHN0YXJ0PiAoPGJvZHk-IHwgPGVsZW0-IHwgPHZvaWR0YWc-KSogPGVsZW5kPiA7Cm1haW46ICg8ZWxlbT4gfCA8dm9pZHRhZz4gfCA8V1MxPikqIDukbWFpbtl2PG1haW4gZGlzYWJsZWQgaWQ9ImZvbyIgY2xhc3M9ImJsYWNrIHdoaXRlIj4KICA8cD5mb288L3A-CiAgaGVsbG8KICA8cD5iYXI8L3A-CiAgdGhlcmUKICA8aW1nIHNyYz0iYWJjLnBuZyIvPgo8L21haW4-CqCg)
+[Playground](https://demo.thi.ng/umbrella/parse-playground/#ldoBmXN5bTogW0EtWmEtejAtOTpcLV8uXSsgPT4gam9pbiA7CmF2YWw6ICI9XCIiISAuKD8rJyInISkgPT4gam9pbiA7CnZhdHRyaWI6IDxXUzE-IDxzeW0-IDxhdmFsPiA7CmJhdHRyaWI6IDxXUzE-IDxzeW0-KD8tPFdTMT4pID0-IGhvaXN0IDsKYXR0cmliOiAoPHZhdHRyaWI-IHwgPGJhdHRyaWI-KSA7CmVsc3RhcnQ6ICc8JyEgPHN5bT4gPGF0dHJpYj4qICc-JyEgOwplbGVuZDogIjwvIiEgPHN5bT4gJz4nISA9PiBkaXNjYXJkIDsKdm9pZHRhZzogJzwnISA8c3ltPiA8YXR0cmliPiogPFdTMD4gIi8-IiEgOwpib2R5OiAuKD8tJzwnISkgPT4gam9pbiA7CmVsZW06IDxlbHN0YXJ0PiAoPGJvZHk-IHwgPGVsZW0-IHwgPHZvaWR0YWc-KSogPGVsZW5kPiA7Cm1haW46ICg8ZWxlbT4gfCA8dm9pZHRhZz4gfCA8V1MxPikqIDukbWFpbtl2PG1haW4gZGlzYWJsZWQgaWQ9ImZvbyIgY2xhc3M9ImJsYWNrIHdoaXRlIj4KICA8cD5mb288L3A-CiAgaGVsbG8KICA8cD5iYXI8L3A-CiAgdGhlcmUKICA8aW1nIHNyYz0iYWJjLnBuZyIvPgo8L21haW4-CqCg)
