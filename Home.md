@@ -11,6 +11,7 @@ This wiki has just been started and there's not much to see yet...
 
 - [[@thi.ng/hdom recipes|hdom-recipes]]
 - [[@thi.ng/hiccup-svg recipes|hiccup-svg-recipes]]
+- [[@thi.ng/parse example parser grammars|Parser grammars]]
 - [[@thi.ng/rstream recipes|rstream-recipes]]
 
 ## Design & architecture
