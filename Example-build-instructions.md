@@ -1,51 +1,59 @@
 Unless otherwise mentioned in the readme of a specific example project, the following instructions are valid for all browser examples included in this repo:
 
-To avoid having to install duplicates of the various dev dependencies for each project, it's best to:
+In November 2021 we had a spontaneous "infrastructure week", during which we upgraded & replaced some core setups and tooling:
 
-- first build the entire mono repo **once** (takes approx. 5 mins on MBP2019) and
-- then not require a separate `yarn install` for each example
+- The repo is using [Yarn v3 workspaces](https://yarnpkg.com/features/workspaces), including one for the bundled examples. This setup not only avoids having to install duplicates of the various umbrella packages for each (example) project, but also allows examples to use the current (unreleased) dev versions of these packages.
+- All examples are using [Vite](https://vitejs.dev/) as build/dev tool, replacing the former Snowpack solution
+
+## Step 1: Building all packages (once!)
+
+Including cloning & installing, this step takes <4 mins on an MacBook Air M1.
 
 ```bash
 git clone https://github.com/thi-ng/umbrella.git
 
-# first build the entire mono-repo
+cd umbrella
+
+# first install & build
 yarn install
-yarn build
-
-# then run example
-cd umbrella/examples/<example>
-yarn start
-
-# or build production version
 yarn build
 ```
 
-This way (and *without* running `yarn install` in an examples folder!), the latest versions of all thi.ng packages will be used (i.e. those stored under `/packages` in the umbrella repo root).
+## Step 2a: Build a single example
 
-## Dev version
+`yarn start` launches Vite and its server in development mode and then automatically opens the example in your browser.
 
-As of 2020-12-06 all examples have been updated to use [Snowpack](https://snowpack.dev) (previously we've used Parcel, but had various issues). `yarn start` launches Snowpack and its server in development mode and then automatically opens the example in your browser.
-
-I often just run the dev server like this:
+When trying out multiple examples, it's maybe easier to launch the examples via a sub-shell to avoid extraneous `cd`ing:
 
 ```bash
 # from the repo root
 (cd examples/porter-duff && yarn start)
 ```
 
-## Production version
-
-`yarn build` executes Snowpack and Webpack in production mode, producing minified outputs in the example's `/build` directory.
-
-**Note: Temporarily not working...**
-
-~~Alternatively, you can run the `build-examples` script from the root dir of the repo:~~
-
 ```bash
-scripts/build-examples hdom-basics [...others]
+cd examples/<example>
+yarn start
 ```
 
-The only difference is that several post-processing steps are performed (e.g. gzipping outputs etc.)
+### Building production versions
+
+Bundled results will be written to `/dist` within the example folder:
+
+```bash
+yarn build
+
+# optionally preview already built prod version
+yarn preview
+```
+
+## Step 2b: Build all examples
+
+This command builds production versions of all 100+ examples:
+
+```bash
+# from the repo root
+yarn examples
+```
 
 ## Troubleshooting
 
