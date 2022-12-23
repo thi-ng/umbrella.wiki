@@ -16,6 +16,7 @@ This wiki has just been started and there's not much to see yet...
 
 ## Design & architecture
 
+- [[Glossary]]
 - [[Package specific logger configuration]]
 - [@thi.ng/hdom component design](https://github.com/thi-ng/umbrella/tree/master/packages/hdom-components/adr/)
 
