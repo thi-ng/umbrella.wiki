@@ -435,10 +435,22 @@ package:
 
 - [@thi.ng/api](https://github.com/thi-ng/umbrella/blob/develop/packages/api)
 
+### Interval
+
+An interval represents a numeric value range with different options for describing
+the general shape and/or "ends" (if any) on either side (i.e. open/closed).
+The documentation of various packages in this monorepo uses the [standardized notation](https://en.wikipedia.org/wiki/ISO_31-11#Sets)
+and the following package can be used to define, combine & work with intervals (the
+readme also includes various examples):
+
+- [@thi.ng/intervals](https://github.com/thi-ng/umbrella/blob/develop/packages/intervals)
+
 ### Iterator / iterable
 
 In the JavaScript context, any data type which implements the standard [iterator
-protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterator_protocol). This includes built-in data types: arrays, maps, sets, strings, classes with `[Symbol.iterator]` implementations.
+protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterator_protocol).
+This includes built-in data types: arrays, maps, sets, strings, classes with
+`[Symbol.iterator]` implementations.
 
 Also see [Generator function](#generator-function)
 
