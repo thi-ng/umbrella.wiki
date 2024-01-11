@@ -1,10 +1,10 @@
 Work is underway adding various pieces of metadata to all packages to provide better (and more unified) documentation and facilitate related infrastructure. Currently, this metadata is only used for the generation of `README.md` files for each package in the repo, however, I imagine these data points also feeding into other documentation efforts in the future.
 
-The script generating the new readme files is located here: [scripts/generate-readme](https://github.com/thi-ng/umbrella/blob/develop/scripts/generate-readme). It's not deployed yet but will be used starting with the next release cycle...
+The script generating the new readme files is located here: [/tools/src/readme.ts](https://github.com/thi-ng/umbrella/blob/develop/tools/src/readme.ts).
 
-The script uses a package's `README.tpl.md` file and the following data fields in `package.json`.
+The script uses a package's `tpl.readme.md` template file and the following data fields in `package.json`.
 
-**Note for contributors:** In the future, please **only** edit the `README.tpl.md` files, since `README.md` files will be generated from those templates. At the time of writing this most of the templates are still blank and first need to be populated with (some of the) existing content.
+**Note for contributors:** Please **only** ever edit the `tpl.readme.md` files, since `README.md` files will be generated from those templates.
 
 ## `package.json` fields
 
@@ -51,7 +51,7 @@ A string indicating general development status, one of:
 
 #### `year`
 
-Year the project was begun (for copyright message)
+Year the project was started (for copyright message)
 
 ### Example project metadata
 
@@ -77,4 +77,4 @@ The `api` metadata field would be an array of TSDoc refs to include docs for and
 
 ## AUTHORS.md
 
-The `generate-readme` script also uses `AUTHORS.md` files to inject contributor details into the readme.
+The `readme.ts` script also uses `AUTHORS.md` files to inject contributor details into the readme.
