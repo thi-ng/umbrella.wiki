@@ -1,10 +1,10 @@
-Example project added since late 2023 will use a project template which utilizes the [thi.ng/meta-css](https://thi.ng/meta-css) toolchain. This wiki page acts as centralized description for working with this setup:
+Example projects added since late 2023 are using a new project template which utilizes the [thi.ng/meta-css](https://thi.ng/meta-css) toolchain to better separate styles from code. This wiki page acts as centralized description for working with this setup:
 
 **To just run & build this example, use the usual `yarn start` or `yarn build`
-and see the [build instructions further below](#building).**
+and see the [[example build instructions]].**
 
 If you want to experiment with the source code and specifically the MetaCSS
-styles (`*.mcss` files), this project requires a different approach during
+styles (`*.mcss` files), this project setup requires a different approach during
 development:
 
 ### thi.ng/meta-css transpiler
@@ -18,7 +18,7 @@ framework specs:
 
 ```bash
 # from the repo root directory
-(cd examples/<example-name> && yarn css:watch)
+(cd examples/<example> && yarn css:watch)
 ```
 
 The first stage of this command will create a new JSON file
@@ -39,5 +39,5 @@ readme for further guidance.
 Open a second terminal and start the ViteJS dev server only (without any other preparation steps):
 
 ```bash
-(cd examples/<example-name> && yarn start:only)
+(cd examples/<example> && yarn start:only)
 ```
