@@ -21,17 +21,19 @@ framework specs:
 (cd examples/<example> && yarn css:watch)
 ```
 
-The first stage of this command will create a new JSON file
-(`/css/framework.json`) with hundreds of CSS class definitions & declarations in
-the example's `/css` directory...
-
-Secondly, it will start watching all `/css/*.mcss` and `/src/*.mcss` stylesheets for
-changes and write transpiled & bundled results to `/css/style.css`. This output
-file is also watched by Vite, which will then automatically reload the styles in the
+This command will start observing the file patterns listed below and create
+both a new JSON file (`/css/framework.json`) with hundreds of CSS class definitions
+& declarations and a transpiled & bundled version of `*.mcss` stylesheets in
+the example's directory... This bundled output file (`/css/style.css`) is also
+being watched by Vite, which will then automatically reload the styles in the
 browser...
 
-The `style.mcss` file contains further comments, but please also do consult the
-[thi.ng/meta-css](https://github.com/thi-ng/umbrella/tree/develop/packages/meta-css)
+- `/css/*.mcss.json` (MetaCSS rule specs)
+- `/css/*.mcss` (MetaCSS stylesheets)
+- `/src/*.mcss` (ditto)
+
+The `/css/custom.mcss.json` and `/css/style.mcss` files contain further comments,
+but please also do consult the [thi.ng/meta-css](https://github.com/thi-ng/umbrella/tree/develop/packages/meta-css)
 readme for further guidance.
 
 ### Vite dev server
