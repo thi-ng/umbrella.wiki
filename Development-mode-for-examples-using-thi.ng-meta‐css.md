@@ -7,6 +7,14 @@ If you want to experiment with the source code and specifically the MetaCSS
 styles (`*.mcss` files), this project setup requires a different approach during
 development:
 
+### Using a multi-process runner
+
+tl;dr I recommend using a multi-process launcher/runner like [`mprocs`](https://github.com/pvolok/mprocs) to invoke both of steps/commands described below, all at once, like so:
+
+```bash
+(cd examples/<example> && mprocs mprocs "yarn css:watch" "yarn start:only")
+```
+
 ### thi.ng/meta-css transpiler
 
 Open a terminal and use the
@@ -42,12 +50,4 @@ Open a second terminal and start the ViteJS dev server only (without any other p
 
 ```bash
 (cd examples/<example> && yarn start:only)
-```
-
-### Combine both via a multi-process runner
-
-Even more simple, you can use a multi-process launcher/runner like [`mprocs`](https://github.com/pvolok/mprocs) to invoke both of these at once, like so:
-
-```bash
-(cd examples/<example> && mprocs mprocs "yarn css:watch" "yarn start:only")
 ```
