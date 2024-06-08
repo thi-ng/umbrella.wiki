@@ -43,3 +43,11 @@ Open a second terminal and start the ViteJS dev server only (without any other p
 ```bash
 (cd examples/<example> && yarn start:only)
 ```
+
+### Combine both via a multi-process runner
+
+Even more simple, you can use a multi-process launcher/runner like [`mprocs`](https://github.com/pvolok/mprocs) to invoke both of these at once, like so:
+
+```bash
+(cd examples/<example> && mprocs mprocs "yarn css:watch" "yarn start:only")
+```
