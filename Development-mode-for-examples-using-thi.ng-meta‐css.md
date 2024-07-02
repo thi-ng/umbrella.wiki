@@ -12,7 +12,7 @@ development:
 tl;dr I recommend using a multi-process launcher/runner like [`mprocs`](https://github.com/pvolok/mprocs) to invoke both of steps/commands described below, all at once, like so:
 
 ```bash
-(cd examples/<example> && mprocs mprocs "yarn css:watch" "yarn start:only")
+(cd examples/<example> && mprocs "yarn css:watch" "yarn start:only")
 ```
 
 ### thi.ng/meta-css transpiler
