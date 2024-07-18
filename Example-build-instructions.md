@@ -55,6 +55,10 @@ This command builds production versions of all 100+ examples:
 yarn examples
 ```
 
+## Alternative (non-minified) build config
+
+Using a custom `vite.config.js` config, please see [this discussion](https://github.com/thi-ng/umbrella/discussions/483) for creating non-minified, but tree-shaken production builds...
+
 ## Troubleshooting
 
 Please submit an issue should you run into build problems with any of the examples.
