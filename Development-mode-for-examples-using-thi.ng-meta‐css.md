@@ -15,6 +15,12 @@ tl;dr I recommend using a multi-process launcher/runner like [`mprocs`](https://
 (cd examples/<example> && mprocs "yarn css:watch" "yarn start:only")
 ```
 
+Since August 2024, all examples using the meta-css workflow also provide a `dev` script alias as syntax sugar for the above command and can be used like so:
+
+```bash
+(cd examples/<example> && yarn dev)
+```
+
 ### thi.ng/meta-css transpiler
 
 Open a terminal and use the
