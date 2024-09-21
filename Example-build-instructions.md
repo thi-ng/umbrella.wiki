@@ -48,11 +48,11 @@ yarn preview
 
 ## Step 2b: Build all examples
 
-This command builds production versions of all 100+ examples:
+This command builds production versions of all 180+ examples:
 
 ```bash
 # from the repo root
-yarn examples
+yarn build:examples
 ```
 
 ## Alternative (non-minified) build config
